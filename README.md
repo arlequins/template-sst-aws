@@ -1,8 +1,28 @@
 # AWS bootstrap with SST
 
-This repository is a reusable SST reference template for an `aws-bootstrap` project: account-level controls that must remain separate from application infrastructure. It does not deploy to AWS from CI, and it is not a live account deployment repository.
+Use this SST template once per AWS account to define the security and cost
+controls that should survive an application teardown. Keep the baseline in
+its own project. Application stacks consume its outputs.
 
-Keep this project separate from application SST projects. Application deletion, renaming, or stage cleanup must never alter account budgets, GitHub trust, or account-wide public-access controls.
+| If you need | Start here |
+| --- | --- |
+| Account budgets, public access controls and GitHub OIDC | This repository |
+| A web application, API, database or scheduled job | [T3 application starter](https://github.com/arlequins/template-t3-turbo-sst) |
+| A reusable private bucket or S3 persistence | Review the exports in [package.json](package.json) and their permissions before adding them |
+
+## Check locally before connecting AWS
+
+Use Node.js 22 or newer and the pnpm version pinned in package.json.
+
+```sh
+pnpm install --frozen-lockfile
+pnpm check
+pnpm test
+```
+
+These checks need no AWS credentials. CI also installs SST providers. Creating
+resources is a separate decision in a derived repository. Review changes to
+trust policies, spending alerts and lifecycle settings with the account owner.
 
 The infrastructure layering and consumer boundary are documented in
 [docs/architecture.md](docs/architecture.md).
@@ -25,13 +45,7 @@ The SST code has `retain-all` removal protection. A project derived from this te
 
 ## Template validation
 
-The CI workflow checks TypeScript syntax and prepares the SST provider only. It never supplies AWS credentials or runs `sst deploy`, `sst remove`, `sst diff`, or an AWS CLI command. SST generates full provider types when a derived project is connected to its intended provider; that operation can require account credentials, so it is deliberately outside this template CI.
-
-Run the same validation locally:
-
-1. `pnpm install`
-2. `pnpm install:sst`
-3. `pnpm check`
+CI runs the TypeScript check and unit tests above, then prepares the SST provider with `pnpm install:sst`. It never supplies AWS credentials or runs `sst deploy`, `sst remove`, `sst diff`, or an AWS CLI command. SST generates full provider types when a derived project is connected to its intended provider; that operation can require account credentials, so it is deliberately outside this template CI.
 
 ## Release process
 

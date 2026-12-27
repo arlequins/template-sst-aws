@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.5.7](https://github.com/arlequins/template-sst-aws/compare/v0.5.6...v0.5.7) (2026-12-27)
+
+
+### Bug Fixes
+
+* **deps:** address dependency security alerts ([#21](https://github.com/arlequins/template-sst-aws/issues/21)) ([18eae58](https://github.com/arlequins/template-sst-aws/commit/18eae58f2c3ea444b8df9bbdc5aaa7a61b94d5b1))
+* **deps:** secure remaining dependencies ([#23](https://github.com/arlequins/template-sst-aws/issues/23)) ([095a42d](https://github.com/arlequins/template-sst-aws/commit/095a42dd7cf3b82459aebbbf830f48a891a35a48))
+
 ## [0.5.6](https://github.com/arlequins/template-sst-aws/compare/v0.5.5...v0.5.6) (2026-08-22)
 
 
